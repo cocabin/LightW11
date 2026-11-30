@@ -1,59 +1,183 @@
-**LightW11**  
-**Windows 11'i oyun için hafiflet, günlük kullanımı bozma.**  
-LightW11; takılmayı, input lag'i ve arka plan yükünü azaltmayı hedefleyen, Türkçe ve İngilizce arayüzlü bir Windows 11 ayar aracıdır. Hangi ayarın ne yaptığını gösterir, seçimi sana bırakır ve uyguladığı ayarları geri alabilir.  
-*⚠️* ***Sorumluluk sana ait.*** *Bu araç sistem ayarlarını değiştirir. İlk denemeni mümkünse sanal makinede veya yedeği alınmış bir sistemde yap. FPS kazancı donanıma ve oyuna göre değişir, hiçbir artış garanti edilmez.*  
-**Öne çıkanlar**  
-- **Sistem kontrolü:** RAM hızı (XMP/EXPO), ekran yenileme hızı, güç planı, overlay'ler ve sürücü yaşını okur. Hiçbir şeyi değiştirmez.  
-- **Hazır profiller:** Masaüstü ve el konsolu için önerilen seçimleri tek tıkla işaretler. Uygulamadan önce değiştirebilirsin.  
-- **Risk etiketleri:** Her ayarda düşük, orta veya yüksek risk etiketi ve kısa bir açıklama bulunur.  
-- **Geri alma:** Değişen değerler yedeklenir. İstersen uygulamadan önce geri yükleme noktası da oluşturulur.  
-- **Otomatik oyun modu:** Listedeki bir oyun açılınca gereksiz servisleri durdurur, kapanınca geri açar.  
-- **Taşınabilir:** Kurulum yoktur. Yedekler ve günlükler exe'nin yanındaki `data` klasöründe durur, klasörü silince onlar da gider.  
-**Sekmeler**  
-  
-|  |  |  
-| - | - |  
-| **Sekme** |  **İçerik** |  
-| **Ana sayfa** |  Sistem kontrolü, profiller, oyun araçları, ağ gecikmesi testi, programı silme |  
-| **Oyun** |  Oyun Modu, Game DVR, fare hızlandırma, güç planı, pencereli oyun optimizasyonu, USB/PCIe güç tasarrufu, HAGS ve MPO |  
-| **Performans ve ağ** |  Görsel efektler, güç kısıtlaması, ağ kartı güç tasarrufu, ağ servisleri |  
-| **Gizlilik ve yapay zeka** |  Telemetri, reklam kimliği, Recall, Copilot, gereksiz servisler |  
-| **Görünüm** |  Başlat menüsü, eski sağ tık menüsü, görev çubuğu, Dosya Gezgini, pencere düzeni |  
-| **Sürücüler** |  Wi-Fi ve Bluetooth sürücü önerisi, sürücü sürümleri, otomatik sürücü kurulumu |  
-| **Uygulamalar** |  Hazır uygulamaları, isteğe bağlı olarak Edge ve OneDrive'ı kaldırma |  
-| **Windows Update** |  Güncelleme davranışı ve sıfırlama |  
-| **Riskli seçenekler** |  Defender, Spectre/Meltdown gibi varsayılan olarak kapalı seçenekler |  
-  
-   
-**İndirme**  
-Program taşınabilirdir, kurulum yapmaz ve Program Ekle/Kaldır listesinde görünmez.  
-Gereksinimler: Windows 11 24H2 veya üzeri (x64) ve yönetici hakları. .NET kurman gerekmez.  
-1. Bu deponun **Actions** sekmesinde en son başarılı **build-exe** çalışmasını aç.  
-2. Sayfanın altındaki **LightW11** dosyasını indirip zip'ten çıkar.  
-3. `LightW11.exe` dosyasını aç. Exe'nin yanındaki dosya ve klasörleri silme.  
-Exe imzasız olduğu için Windows SmartScreen uyarı gösterebilir.  
-**Kullanım**  
-1. **Sistem kontrolü yap** ile en büyük kazançların nerede olduğunu gör.  
-2. Bir **profil seç** veya sekmelerden kendi seçimini yap.  
-3. İstersen **Önizleme** ile neyin değişeceğine bak.  
-4. **Seçilenleri uygula** de ve gerekirse bilgisayarı yeniden başlat.  
-Kaldırılan uygulamalar **Geri al** kapsamında değildir; onları Store'dan tekrar kurabilirsin.  
-**Programı silme**  
-Kurulum olmadığı için **klasörü silmen yeterlidir.** Bütün yedekler ve günlükler o klasörün içindeki `data` klasöründedir.  
-- **Kapatırken:** Yedek veya görev varsa program "Artıklar silinsin mi?" diye sorar. Evet dersen hepsini kendisi siler.  
-- **Ana sayfa > Programı sil:** İstersen önce ayarları geri alır, sonra klasörü ve tüm izleri siler.  
-Windows'un programı hatırladığı kayıtlar her kapanışta otomatik temizlenir.  
-Sistemde kalanlar: uyguladığın ve geri almadığın ayarlar, kaldırdığın uygulamalar, geri yükleme noktaları ve Windows'un olay günlüğü gibi kendi kayıtları.  
-***Ayarları geri almak istiyorsan klasörü silmeden önce Geri al'ı kullan.*** *Otomatik oyun modunu açtıysan da önce kapat; bu Windows görevi klasörün dışındadır ve klasörle birlikte silinmez.*  
-**Proje yapısı**  
-```  
-app/      WPF arayüzü (C#, .NET 8)  
- catalog/  Ayar listeleri (JSON)  
- scripts/  Ayarları uygulayan PowerShell script'leri  
- ui/       Sekmeler, profiller, oyun listesi ve çeviriler  
-   
-```  
-   
-**Teşekkürler**  
-- [JayzTwoCents: Wi-Fi ve Bluetooth sürücülerini anakart sitesinden kurma ipucu](https://www.youtube.com/@Jayztwocents "https://www.youtube.com/@Jayztwocents")  
-- [Chris Titus Tech WinUtil,](https://github.com/ChrisTitusTech/winutil "https://github.com/ChrisTitusTech/winutil") [Win11Debloat,](https://github.com/Raphire/Win11Debloat "https://github.com/Raphire/Win11Debloat") [FR33THY Ultimate ve](https://github.com/FR33THYFR33THY/Ultimate "https://github.com/FR33THYFR33THY/Ultimate") [WinSux: ayar fikirleri için incelenen projeler](https://github.com/FR33THYFR33THY/WinSux "https://github.com/FR33THYFR33THY/WinSux")  
+<p align="center"><img src="docs/banner.png" width="860" alt="LightW11"></p>
+
+<p align="center"><b>English</b> · <a href="#-türkçe">Türkçe</a></p>
+
+<p align="center"><img src="docs/screenshot.png" width="860" alt="LightW11 Game tab"></p>
+
+LightW11 trims Windows 11 for gaming without breaking everyday use. It shows what every setting does, changes **nothing** until you press **Apply selected**, backs up every value it touches and can undo it.
+
+## ⬇️ Download
+
+| Platform | File | How |
+|---|---|---|
+| 🪟 Windows 11 24H2+ (x64) | `LightW11` artifact from the latest **build-exe** run in **Actions** | Unzip anywhere, run `LightW11.exe` as administrator. Nothing to install, no .NET needed. |
+
+The exe is unsigned, so SmartScreen may show a warning.
+
+## ✨ Features
+
+<table>
+<tr>
+<td valign="top" width="50%">
+
+**🔍 System check**
+- Reads RAM speed (XMP/EXPO), refresh rate, power plan, overlays and driver age
+- Ticks the recommended settings that are not applied yet
+- Keeps the boxes you changed by hand
+
+**🎮 One-click selections**
+- Desktop recommended, Handheld recommended, Game options
+- They only tick boxes; nothing is applied yet
+
+**🧠 Smart recommendations**
+- Battery-aware: no battery-draining tweaks on handhelds
+- X3D-aware: no Ultimate Performance plan on X3D CPUs
+- Warns about conflicting selections
+
+</td>
+<td valign="top" width="50%">
+
+**🚦 Clear status**
+- 🟢 already applied · 🟡 will change · 🔴 high risk
+- Progress while applying: `45 / 46 settings applied`
+- Lists any setting that failed, with the reason
+
+**↩️ Undo**
+- Every changed value is backed up
+- Optional Windows restore point before applying
+
+**🛡️ Safety limits**
+- Never touches Defender, TPM, Secure Boot or the Windows Update service
+- Risky options live in their own tab, off by default
+- Turkish and English interface
+
+</td>
+</tr>
+</table>
+
+## 🖱️ Buttons
+
+| Button | What it does |
+|---|---|
+| **System check** | Hardware report and a colour-coded list of what will change |
+| **Desktop / Handheld recommended** | Ticks the recommended settings for that device |
+| **Game options** | Ticks only the settings that help in games |
+| **Preview** | Shows what will change, without changing anything |
+| **Apply selected** | Applies the ticked settings (asks about a restore point first) |
+| **Undo** | Restores the backed-up values |
+
+Removed apps are not covered by Undo; reinstall them from the Store.
+
+## 🔒 Privacy
+
+Backups and logs stay next to the exe in the `data` folder, **on your device only**. LightW11 sends nothing anywhere: no analytics, no tracking. To remove it, delete the folder (use **Undo** first if you want your settings back).
+
+<details>
+<summary>🛠️ <b>Build from source</b></summary>
+
+Needs the .NET 8 SDK.
+
+```powershell
+dotnet publish app\LightW11.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+```
+
+Tests (Windows PowerShell, Pester 3):
+
+```powershell
+Invoke-Pester -Script tests
+```
+
+</details>
+
+---
+
+## 🇹🇷 Türkçe
+
+LightW11, Windows 11'i günlük kullanımı bozmadan oyun için hafifletir. Her ayarın ne yaptığını gösterir, sen **Seçilenleri uygula** demeden **hiçbir şeyi** değiştirmez, dokunduğu her değeri yedekler ve geri alabilir.
+
+### ⬇️ İndir
+
+| Platform | Dosya | Nasıl |
+|---|---|---|
+| 🪟 Windows 11 24H2+ (x64) | **Actions** sekmesindeki son **build-exe** çalışmasından `LightW11` dosyası | İstediğin yere aç, `LightW11.exe`'yi yönetici olarak çalıştır. Kurulum yok, .NET gerekmez. |
+
+Exe imzasız olduğu için SmartScreen uyarı gösterebilir.
+
+### ✨ Özellikler
+
+<table>
+<tr>
+<td valign="top" width="50%">
+
+**🔍 Sistem kontrolü**
+- RAM hızı (XMP/EXPO), yenileme hızı, güç planı, overlay'ler ve sürücü yaşını okur
+- Önerilen ama henüz uygulanmamış ayarları işaretler
+- Elle değiştirdiğin kutulara dokunmaz
+
+**🎮 Tek tıkla seçim**
+- Masaüstü önerilen, El konsolu önerilen, Oyun seçenekleri
+- Yalnızca kutuları işaretler, hiçbir şey uygulanmaz
+
+**🧠 Akıllı öneriler**
+- Pilli cihazda pili tüketen ayarları önermez
+- X3D işlemcide Ultimate Performance güç planını önermez
+- Birbiriyle çelişen seçimlerde uyarır
+
+</td>
+<td valign="top" width="50%">
+
+**🚦 Açık durum**
+- 🟢 zaten uygulanmış · 🟡 değişecek · 🔴 yüksek riskli
+- Uygularken ilerleme: `45 / 46 ayar uygulandı`
+- Uygulanamayan ayarı nedeniyle birlikte gösterir
+
+**↩️ Geri alma**
+- Değişen her değer yedeklenir
+- İstersen önce Windows geri yükleme noktası oluşturulur
+
+**🛡️ Güvenlik sınırı**
+- Defender, TPM, Secure Boot ve Windows Update servisine dokunmaz
+- Riskli seçenekler ayrı sekmede, varsayılan olarak kapalı
+- Türkçe ve İngilizce arayüz
+
+</td>
+</tr>
+</table>
+
+### 🖱️ Düğmeler
+
+| Düğme | Ne yapar |
+|---|---|
+| **Sistem kontrolü yap** | Donanım raporu ve neyin değişeceğini gösteren renkli liste |
+| **Masaüstü / El konsolu önerilen** | O cihaz için önerilen ayarları işaretler |
+| **Oyun seçenekleri** | Yalnızca oyunda işe yarayan ayarları işaretler |
+| **Önizleme** | Hiçbir şeyi değiştirmeden neyin değişeceğini gösterir |
+| **Seçilenleri uygula** | İşaretli ayarları uygular (önce geri yükleme noktasını sorar) |
+| **Geri al** | Yedeklenen değerleri geri yükler |
+
+Kaldırılan uygulamalar Geri al kapsamında değildir; Store'dan tekrar kurulabilir.
+
+### 🔒 Gizlilik
+
+Yedekler ve günlükler exe'nin yanındaki `data` klasöründe, **yalnızca senin cihazında** durur. LightW11 hiçbir yere veri göndermez: analiz yok, takip yok. Silmek için klasörü silmen yeterli (ayarlarını geri istiyorsan önce **Geri al**'ı kullan).
+
+<details>
+<summary>🛠️ <b>Kaynaktan derleme</b></summary>
+
+.NET 8 SDK gerekir.
+
+```powershell
+dotnet publish app\LightW11.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+```
+
+Testler (Windows PowerShell, Pester 3):
+
+```powershell
+Invoke-Pester -Script tests
+```
+
+</details>
+
+---
+
+<sub>Ayar fikirleri için incelenen projeler / Projects reviewed for ideas: [WinUtil](https://github.com/ChrisTitusTech/winutil) · [Win11Debloat](https://github.com/Raphire/Win11Debloat) · [FR33THY Ultimate](https://github.com/FR33THYFR33THY/Ultimate) · [WinSux](https://github.com/FR33THYFR33THY/WinSux) · [optimizerDuck](https://github.com/itsfatduck/optimizerDuck) · O&O ShutUp10++ · Wi-Fi/Bluetooth driver tip: [JayzTwoCents](https://www.youtube.com/@Jayztwocents)</sub>
