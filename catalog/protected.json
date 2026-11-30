@@ -1,0 +1,29 @@
+{
+  "description": "Bu öğelere hiçbir kategori dokunamaz. Motor, katalog bu listeyle eşleşirse işlemi reddeder.",
+  "registry_prefixes": [
+    "HKLM:\\SOFTWARE\\Microsoft\\Windows Defender",
+    "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+    "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\WinDefend",
+    "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Sense",
+    "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecureBoot",
+    "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\TPM",
+    "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing"
+  ],
+  "commands_forbidden": [
+    "Defender",
+    "Set-MpPreference",
+    "Add-MpPreference",
+    "Remove-MpPreference",
+    "WinDefend",
+    "Sense",
+    "SecureBoot",
+    "tpm",
+    "wuauserv",
+    "bcdedit",
+    "Remove-Item C:\\Windows"
+  ],
+  "allowed_scripts_note": "Bu script'ler Defender'ı kapatmaz: yalnızca tarama önceliğini düşürür ve oyun klasörlerini istisna yapar. Geri alınabilir.",
+  "allowed_scripts": [
+    "Set-DefenderGameScan.ps1"
+  ]
+}

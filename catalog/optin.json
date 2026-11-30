@@ -1,0 +1,73 @@
+{
+  "category": "optin",
+  "title": "Riskli seçenekler",
+  "description": "Varsayılan olarak kapalıdır. Yalnızca bilerek seçilirse uygulanır. Anti-cheat'li oyun oynayacaksan güvenlik azaltmalarını açık bırakmanı öneririm.",
+  "tweaks": [
+    {
+      "id": "op-defender-off",
+      "title": "Microsoft Defender'ı devre dışı bırak (önerilmez)",
+      "risk": "high",
+      "default": false,
+      "optin": "defender",
+      "note": "Önerilen: açık bırak. Oyunda ölçülebilir FPS kazancı yok denecek kadar azdır. Tamper Protection açıksa çalışmaz; önce Windows Güvenlik'ten kapat. Güvenlik uyarıları ve güncellemeler Defender'ı tekrar açabilir. Kendi sorumluluğunda. Tamper Protection açıksa Windows bu ayarı yok sayar.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "op-xbox-remove",
+      "title": "Xbox uygulamalarını kaldır",
+      "risk": "high",
+      "default": false,
+      "optin": "xbox",
+      "note": "Xbox uygulamasını, oyun üstü katmanını ve Xbox kimlik bileşenlerini kaldırır. ROG Xbox Ally / Ally X'te Xbox tam ekran deneyimi bozulabilir. Game Pass oyunları çalışmayabilir.",
+      "commands": [
+        {
+          "apply": "Get-AppxPackage -AllUsers *Xbox* | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue",
+          "undo": ""
+        }
+      ]
+    },
+    {
+      "id": "op-webview2-remove",
+      "title": "WebView2'yi kaldır (deneysel)",
+      "risk": "high",
+      "default": false,
+      "optin": "webview2",
+      "note": "Birçok uygulama WebView2'ye bağlıdır, çalışmayabilirler. Deneyseldir, sistem kurulum aracını kullanır.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Remove-WebView2.ps1'",
+          "undo": ""
+        }
+      ]
+    },
+    {
+      "id": "op-mitigations-off",
+      "title": "Güvenlik azaltmalarını (Spectre/Meltdown) kapat (önerilmez)",
+      "risk": "high",
+      "default": false,
+      "optin": "mitigations",
+      "note": "Önerilen: açık bırak. Modern işlemcilerde (Intel 10. nesil+, Ryzen 3000+) oyunda kazanç neredeyse sıfırdır, işlemci güvenlik korumalarını ise kaldırır. Anti-cheat'li oyunlarda sorun çıkarabilir. Yeniden başlatma gerekir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "FeatureSettingsOverride",
+          "type": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "FeatureSettingsOverrideMask",
+          "type": "DWord",
+          "value": 3
+        }
+      ]
+    }
+  ]
+}

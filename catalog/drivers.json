@@ -1,0 +1,57 @@
+{
+  "category": "drivers",
+  "title": "Sürücüler",
+  "description": "Windows'un sürücüleri kendiliğinden değiştirmesini engeller. Güncellemeyi sen yaparsın.",
+  "tweaks": [
+    {
+      "id": "dr-no-auto-driver",
+      "title": "Sürücüleri Windows Update ile otomatik kurmayı kapat",
+      "risk": "low",
+      "note": "Ekran kartı ve diğer sürücüleri Windows kendi başına değiştirmez. Güncellemeyi üretici sitesinden elle yaparsın.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+          "name": "SearchOrderConfig",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "dr-device-companion-apps-off",
+      "title": "Aygıt üreticilerinin uygulamalarını otomatik indirmeyi kapat",
+      "risk": "low",
+      "note": "Windows’un aygıt meta verisine bağlı üretici uygulamalarını otomatik indirmesini engeller. Sürücü güncellemelerini yönetmez.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork",
+          "type": "DWord",
+          "value": 1
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "dr-wpbt-off",
+      "title": "Anakartın Windows'a otomatik program kurmasını engelle (WPBT)",
+      "risk": "medium",
+      "default": false,
+      "note": "Bazı anakartlar (ör. Armoury Crate, MSI Center, Gigabyte Control Center) her temiz kurulumda BIOS üzerinden kendi programını Windows'a yükler. Bu ayar bunu engeller. El konsollarında (ROG Ally vb.) üretici yazılımı gerektiği için açma.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "DisableWpbtExecution",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

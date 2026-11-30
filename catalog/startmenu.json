@@ -1,0 +1,157 @@
+{
+  "category": "startmenu",
+  "title": "Başlat menüsü",
+  "description": "Başlat menüsü ve Ayarlar uygulamasındaki önerilen, son kullanılanlar, arama önerileri ve reklam bölümleri.",
+  "tweaks": [
+    {
+      "id": "sm-no-recent-apps",
+      "title": "Son eklenen ve en çok kullanılan uygulamaları gizle",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackProgs",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "sm-no-recent-files",
+      "title": "Son açılan dosyaları gizle",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "sm-no-recommended",
+      "title": "Başlatta 'Önerilen' bölümünü kapat",
+      "risk": "low",
+      "note": "Home/Pro'da hangi değerin etkili olduğu VM üzerinde doğrulanmalı. Uygulama her iki anahtarı da yazar.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_IrisRecommendations",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "HideRecommendedSection",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "sm-no-search-web",
+      "title": "Arama kutusunda web önerilerini ve Bing sonuçlarını kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "BingSearchEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "sm-no-suggestions-ads",
+      "title": "Başlat ve Ayarlar'daki reklam ve önerileri kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "ContentDeliveryAllowed",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContentEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "PreInstalledAppsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "OemPreInstalledAppsEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "sm-phone-link-start-off",
+      "title": "Başlat menüsündeki Telefon Bağlantısı bölümünü gizle",
+      "risk": "low",
+      "default": false,
+      "note": "Yalnızca Başlat menüsündeki mobil cihaz bölümünü kapatır. Telefon Bağlantısı uygulamasını kaldırmaz.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe",
+          "name": "IsEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pv-settings-365-ads-off",
+      "title": "Ayarlar’daki Microsoft 365 önerilerini kapat",
+      "risk": "low",
+      "note": "Ayarlar uygulamasındaki Microsoft 365 hesap içeriği ve önerilerini kapatır.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableConsumerAccountStateContent",
+          "type": "DWord",
+          "value": 1
+        }
+      ],
+      "default": false
+    }
+  ]
+}

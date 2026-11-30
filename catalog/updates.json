@@ -1,0 +1,51 @@
+{
+  "category": "updates",
+  "title": "Windows Update",
+  "description": "Windows Update davranışını ayrıntılı seç. Güvenlik güncellemelerini devre dışı bırakmaz; yeniden başlatma tercihi oturum kapanana kadar erteleyebilir.",
+  "tweaks": [
+    {
+      "id": "up-delay-nonsecurity",
+      "title": "Yeni güvenlik dışı özellik güncellemelerini geciktir",
+      "risk": "low",
+      "note": "Güvenlik güncellemelerini kapatmaz. Yeni Windows özellik ve yenilikleri daha geç gelir; Windows Update daha sonra sunabilir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "IsContinuousInnovationOptedIn",
+          "type": "DWord",
+          "value": 0
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "up-no-auto-reboot-signedin",
+      "title": "Oturum açıkken güncelleme sonrası otomatik yeniden başlamayı önle",
+      "risk": "medium",
+      "note": "Yalnızca kullanıcı oturum açmışken yeniden başlamayı engeller. Güncellemenin tamamlanması için oturumu kapatıp yeniden başlatman gerekebilir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoRebootWithLoggedOnUsers",
+          "type": "DWord",
+          "value": 1
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "pf-delivery-opt-off",
+      "title": "Teslimat Optimizasyonunu kapat (eşler arası indirme ve bant genişliği)",
+      "risk": "low",
+      "note": "Windows Update kapalıysa zaten gerekmez. Güncelleme açılırsa Microsoft sunucularından indirme yapılır.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

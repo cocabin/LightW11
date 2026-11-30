@@ -1,0 +1,197 @@
+{
+  "category": "performance",
+  "title": "Performans",
+  "description": "Görsel efektler, güç ve bellek ayarları. Gerekmeyen ya da riskli olanlar varsayılan kapalıdır.",
+  "tweaks": [
+    {
+      "id": "pf-visual-effects",
+      "title": "Görsel efektleri en iyi performansa ayarla (3 seçenek açık kalır)",
+      "risk": "low",
+      "note": "Açık kalanlar: ekran yazı tipi kenarlarını düzelt, liste kutularını kesintisiz kaydır, sürüklerken pencere içeriğini göster. Diğerleri kapanır; klasörlerde küçük resim yerine simge görünür. Tam etki için oturumu kapatıp aç.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+          "name": "VisualFXSetting",
+          "type": "DWord",
+          "value": 3
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "UserPreferencesMask",
+          "type": "Binary",
+          "value": [
+            152,
+            18,
+            3,
+            128,
+            16,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "DragFullWindows",
+          "type": "String",
+          "value": "1"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+          "name": "MinAnimate",
+          "type": "String",
+          "value": "0"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAnimations",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewAlphaSelect",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewShadow",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "IconsOnly",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM",
+          "name": "EnableAeroPeek",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM",
+          "name": "AlwaysHibernateThumbnails",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "FontSmoothing",
+          "type": "String",
+          "value": "2"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "FontSmoothingType",
+          "type": "DWord",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "pf-input-preload-off",
+      "title": "Klavye uygulamasının ön yüklemesini ve menü gecikmesini kapat",
+      "risk": "low",
+      "note": "Arka planda bekleyen bir işlem azalır, menüler beklemeden açılır.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\input",
+          "name": "IsInputAppPreloadEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "MenuShowDelay",
+          "type": "String",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "pf-power-throttling-off",
+      "title": "Güç kısıtlamasını (Power Throttling) kapat",
+      "risk": "low",
+      "note": "Masaüstü için uygundur. Dizüstü bilgisayarda pil ömrünü kısaltabilir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+          "name": "PowerThrottlingOff",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "pf-hibernate-off",
+      "title": "Hazırda bekletmeyi kapat (disk alanı, hızlı başlatma kapanır)",
+      "risk": "medium",
+      "default": false,
+      "note": "Hazırda bekletme dosyasını ve Hızlı Başlat’ı kapatır. Önceden kapalıysa geri alma da kapalı bırakır.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-Hibernation.ps1' -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-Hibernation.ps1' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "pf-sysmain-off",
+      "title": "SysMain (Superfetch) servisini kapat",
+      "risk": "medium",
+      "default": false,
+      "note": "Yalnızca SSD'li sistemlerde faydası tartışmalı. Bellek kullanımında değişiklik olabilir. Gerekmiyorsa açık bırak. Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'SysMain' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'SysMain' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "pf-fast-startup-off",
+      "title": "Hızlı Başlat'ı kapat (temiz açılış, sürücü sorunlarını azaltır)",
+      "risk": "low",
+      "default": false,
+      "note": "Hızlı Başlat, kapatırken çekirdeği ve sürücüleri diske kaydeder; bu yüzden sürücüler hiç tam yeniden yüklenmez ve uzun süre sonra takılma, Wi-Fi/Bluetooth kopması görülebilir. Kapatınca açılış birkaç saniye uzar, sistem her seferinde temiz başlar.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "HiberbootEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pf-edge-background-off",
+      "title": "Edge arka planda çalışmasın (Startup Boost, arka plan modu)",
+      "risk": "low",
+      "note": "Edge kapalıyken açılışta önceden yüklenmez ve arka planda çalışmaz; RAM ve işlemci boşa harcanmaz. Edge güncelleme servisi Manuel'e alınır, güncellemeler yine gelir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ],
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'edgeupdate' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'edgeupdate' -StartupType Manual -Action Undo"
+        }
+      ]
+    }
+  ]
+}

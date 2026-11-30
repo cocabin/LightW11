@@ -1,0 +1,82 @@
+{
+  "category": "explorer",
+  "title": "Dosya Gezgini",
+  "description": "Gezinme bölmesini ve Dosya Gezgini açılış konumunu kişiselleştir. Gizlenen bölümler silinmez; bu ayarlar performans artışı sağlamaz.",
+  "tweaks": [
+    {
+      "id": "ex-open-this-pc",
+      "title": "Dosya Gezgini’ni Bu Bilgisayar’da aç",
+      "risk": "low",
+      "default": false,
+      "note": "Dosya Gezgini açılış sayfasını Bu Bilgisayar yapar; Ana Sayfa geri alınabilir.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ex-hide-home",
+      "title": "Gezinme bölmesinde Ana Sayfa’yı gizle",
+      "risk": "low",
+      "default": false,
+      "note": "Yalnızca bu kullanıcıdaki Gezinme bölmesi kısayolunu gizler; dosyalara ve son kullanılanlara erişim silinmez.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ex-hide-gallery",
+      "title": "Gezinme bölmesinde Galeri’yi gizle",
+      "risk": "low",
+      "default": false,
+      "note": "Yalnızca Gezinme bölmesindeki Galeri kısayolunu gizler. Fotoğraflar silinmez.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ex-hide-onedrive-nav",
+      "title": "Gezinme bölmesinde OneDrive’ı gizle",
+      "risk": "low",
+      "default": false,
+      "note": "Dosya Gezgini’ndeki OneDrive kısayolunu gizler; OneDrive uygulamasını veya eşitlenen dosyaları kaldırmaz.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cl-file-extensions",
+      "title": "Dosya uzantılarını göster",
+      "risk": "low",
+      "note": "Dosya adlarının .exe, .zip gibi uzantılarını görünür yapar; yanlış dosyayı açma riskini azaltır.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "type": "DWord",
+          "value": 0
+        }
+      ],
+      "default": false
+    }
+  ]
+}

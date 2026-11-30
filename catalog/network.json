@@ -1,0 +1,59 @@
+{
+  "category": "network",
+  "title": "Ağ",
+  "description": "Ağ kartı güç tasarrufu ve IPv6 tünelleri. Teredo'yu kapatmak Xbox ve Game Pass çok oyunculu bağlantısını bozar.",
+  "tweaks": [
+    {
+      "id": "nw-adapter-power-off",
+      "title": "Ağ kartı güç tasarrufunu ve uzaktan uyandırmayı kapat",
+      "risk": "low",
+      "note": "EEE, Green Ethernet ve Wake-on-LAN gibi ayarları kapatır; anlık bağlantı gecikmelerini azaltabilir. Bilgisayarını ağ üzerinden uyandırıyorsan seçme.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-NicPower.ps1' -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-NicPower.ps1' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "nw-teredo-off",
+      "title": "Teredo tünelini kapat (önerilmez)",
+      "risk": "high",
+      "default": false,
+      "note": "Xbox uygulaması ve Game Pass oyunlarının çok oyunculu bağlantısı Teredo kullanır. Kapatınca NAT türü 'Katı' görünebilir, parti sohbeti ve eşler arası bağlantı bozulabilir. Sorun olursa 'Geri al' ile geri gelir.",
+      "commands": [
+        {
+          "apply": "netsh interface teredo set state disabled",
+          "undo": "netsh interface teredo set state default"
+        }
+      ]
+    },
+    {
+      "id": "nw-isatap-off",
+      "title": "ISATAP tünelini kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Eski IPv6 tünel bileşeni. Normal kullanımda gerekmez.",
+      "commands": [
+        {
+          "apply": "netsh int isatap set state disable",
+          "undo": "netsh int isatap set state enable"
+        }
+      ]
+    },
+    {
+      "id": "nw-smart-dns-off",
+      "title": "Akıllı ad çözümlemeyi kapat",
+      "risk": "low",
+      "note": "Windows bir adı çözerken DNS sorgusunu aynı anda bütün ağ kartlarına göndermez; sorgu yalnızca tercih edilen ağdan gider.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+          "name": "DisableSmartNameResolution",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

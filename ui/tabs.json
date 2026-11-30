@@ -1,0 +1,70 @@
+{
+  "tabs": [
+    {
+      "id": "gaming",
+      "title": "Oyun",
+      "icon": "",
+      "categories": [
+        "gaming"
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performans ve ağ",
+      "icon": "",
+      "categories": [
+        "performance",
+        "network"
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Gizlilik ve yapay zeka",
+      "icon": "",
+      "categories": [
+        "privacy",
+        "ai",
+        "services"
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Görünüm",
+      "icon": "",
+      "categories": [
+        "startmenu",
+        "classic",
+        "explorer",
+        "windowing"
+      ]
+    },
+    {
+      "id": "drivers",
+      "title": "Sürücüler",
+      "icon": "",
+      "categories": [
+        "drivers"
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Uygulamalar",
+      "icon": "",
+      "special": "apps"
+    },
+    {
+      "id": "update",
+      "title": "Windows Update",
+      "icon": "",
+      "special": "update"
+    },
+    {
+      "id": "optin",
+      "title": "Riskli seçenekler",
+      "icon": "",
+      "categories": [
+        "optin"
+      ]
+    }
+  ]
+}

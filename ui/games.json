@@ -1,0 +1,13 @@
+{
+  "_not": "Oyunun işlem adını Görev Yöneticisi > Ayrıntılar sekmesinden kontrol edip buraya ekleyebilirsin.",
+  "games": [
+    "VALORANT-Win64-Shipping.exe",
+    "cs2.exe",
+    "FortniteClient-Win64-Shipping.exe",
+    "r5apex.exe"
+  ],
+  "freeMbThreshold": 512,
+  "pollSeconds": 30,
+  "purgeOnGameStart": false,
+  "_ramNot": "Bekleme listesi yalnızca boş RAM bu değerin (MB) altına düşerse boşaltılır. 16 GB ve üstü RAM'de genelde hiç gerekmez. Oyun başlarken boşaltma takılma yapabileceği için kapalıdır."
+}

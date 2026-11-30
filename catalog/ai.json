@@ -1,0 +1,183 @@
+{
+  "category": "ai",
+  "title": "Yapay zeka",
+  "description": "Windows, Edge, Paint ve Not Defteri içindeki yapay zeka özellikleri. Politika değerleriyle kapatılır; uygulamaları yeniden başlat.",
+  "tweaks": [
+    {
+      "id": "ai-recall-off",
+      "title": "Recall'u kapat (ekran geçmişi kaydı)",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "AllowRecallEnablement",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-click-to-do-off",
+      "title": "Click to Do'yu kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableClickToDo",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ai-copilot-off",
+      "title": "Copilot'u politika ile kapat",
+      "risk": "low",
+      "note": "Copilot uygulaması Uygulamalar sekmesinde kaldırılır. Bu, kalan entegrasyonu kapatır.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ai-edge-features-off",
+      "title": "Microsoft Edge yapay zeka ve Copilot özelliklerini kapat",
+      "risk": "low",
+      "note": "Edge Copilot, sayfa bağlamı, geçmişte yapay zeka araması ve yazma/oluşturma araçlarını politika ile kapatır. Edge yeniden başlatılmalı; bazı sürümlerde “kuruluşunuz tarafından yönetiliyor” yazabilir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "CopilotCDPPageContext",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "CopilotPageContext",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HubsSidebarEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeEntraCopilotPageContext",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeHistoryAISearchEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ComposeInlineEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "GenAILocalFoundationalModelSettings",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "NewTabPageBingChatEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "ai-paint-off",
+      "title": "Paint içindeki yapay zeka özelliklerini kapat",
+      "risk": "low",
+      "note": "Cocreator, Image Creator, üretken doldurma/silme ve arka plan kaldırmayı kapatır. Paint yeniden başlatılmalı.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableCocreator",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableGenerativeFill",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableImageCreator",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableGenerativeErase",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableRemoveBackground",
+          "type": "DWord",
+          "value": 1
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "ai-notepad-off",
+      "title": "Not Defteri içindeki yapay zeka özelliklerini kapat",
+      "risk": "low",
+      "note": "Not Defteri’nin yapay zeka özelliklerini politika ile kapatır. Not Defteri yeniden başlatılmalı.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad",
+          "name": "DisableAIFeatures",
+          "type": "DWord",
+          "value": 1
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "ai-service-manual",
+      "title": "Windows AI hizmetini otomatik başlatma",
+      "risk": "low",
+      "default": false,
+      "note": "WSAIFabricSvc mevcutsa otomatik başlatmayı kapatıp El ile’ye alır. AI özelliklerini kullanan uygulamalar gerekince hizmeti başlatabilir. Hizmet yoksa kayıt defterinde sahte anahtar oluşturmaz.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-AI-Service.ps1' -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-AI-Service.ps1' -Action Undo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "category": "gaming",
+  "title": "Oyun",
+  "description": "FPS ve input lag için Windows ayarları. Donanıma bağlı olanlar ayrı işaretlidir.",
+  "tweaks": [
+    {
+      "id": "gm-gamedvr-off",
+      "title": "Oyun kaydını (Game DVR) kapat",
+      "risk": "low",
+      "note": "Arka plan kaydını ve Game Bar kaydını kapatır. Xbox uygulaması ve Game Bar açık kalır, sadece kayıt yapılmaz.",
+      "registry": [
+        {
+          "path": "HKCU:\\System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "gm-game-mode",
+      "title": "Oyun Modunu aç",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "name": "AutoGameModeEnabled",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "name": "AllowAutoGameMode",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "gm-mouse-accel-off",
+      "title": "Fare hızlandırmayı kapat (nişan tutarlılığı)",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseSpeed",
+          "type": "String",
+          "value": "0"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseThreshold1",
+          "type": "String",
+          "value": "0"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseThreshold2",
+          "type": "String",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "gm-power-plan",
+      "title": "Ultimate Performance güç planını etkinleştir",
+      "risk": "low",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-PowerPlan.ps1' -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-PowerPlan.ps1' -Action Undo"
+        }
+      ],
+      "note": "Masaüstü için. Laptop ve el konsolunda ısıyı artırıp throttling'i hızlandırabilir. Çift CCD'li AMD X3D işlemcilerde (7900X3D, 7950X3D, 9900X3D, 9950X3D) çekirdek park etme için Dengeli plan gerektiğinden otomatik atlanır. Önceki etkin planı saklar ve geri alırken onu yeniden etkinleştirir."
+    },
+    {
+      "id": "gm-usb-pcie-power-off",
+      "title": "USB ve PCIe güç tasarrufunu kapat (fare ve cihaz takılmaları)",
+      "risk": "low",
+      "desktopOnly": true,
+      "note": "Etkin güç planında seçici askıya almayı ve bağlantı tasarrufunu kapatır. Masaüstü için önerilir; dizüstünde pil ömrünü kısaltır.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-UsbPciePower.ps1' -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-UsbPciePower.ps1' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "gm-cpu-cap-99",
+      "title": "Sessiz mod: işlemci üst sınırını %99 yap (turbo kapanır, FPS düşer)",
+      "risk": "medium",
+      "default": false,
+      "note": "Oyun performansı için önerilmez. %100 altındaki değer Intel Turbo Boost ve AMD Precision Boost'u kapatır; işlemci taban hızında kalır ve CPU'ya bağlı oyunlarda FPS belirgin düşer. Yalnızca fan sesi veya ısı FPS'ten önemliyse (laptop, el konsolu) kullan.",
+      "commands": [
+        {
+          "apply": "powercfg -setacvalueindex SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740d00 bc5038f7-23e0-4960-96da-33abaf5935ec 99; powercfg -setdcvalueindex SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740d00 bc5038f7-23e0-4960-96da-33abaf5935ec 99; powercfg -setactive SCHEME_CURRENT",
+          "undo": "powercfg -setacvalueindex SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740d00 bc5038f7-23e0-4960-96da-33abaf5935ec 100; powercfg -setdcvalueindex SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740d00 bc5038f7-23e0-4960-96da-33abaf5935ec 100; powercfg -setactive SCHEME_CURRENT"
+        }
+      ]
+    },
+    {
+      "id": "gm-games-priority",
+      "title": "Oyunlara CPU ve GPU önceliği ver",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "SystemResponsiveness",
+          "type": "DWord",
+          "value": 10
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "NetworkThrottlingIndex",
+          "type": "DWord",
+          "value": 4294967295
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "GPU Priority",
+          "type": "DWord",
+          "value": 8
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Priority",
+          "type": "DWord",
+          "value": 6
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "Scheduling Category",
+          "type": "String",
+          "value": "High"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "name": "SFIO Priority",
+          "type": "String",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "id": "gm-background-apps-off",
+      "title": "Arka plan uygulamalarını kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+          "name": "GlobalUserDisabled",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "gm-hags",
+      "title": "Donanım hızlandırmalı GPU zamanlaması (HAGS)",
+      "risk": "medium",
+      "requires": "hags-supported",
+      "default": false,
+      "note": "RTX 40/50 serisinde DLSS Frame Generation için gereklidir, orada aç. Bazı eski kart ve sürücülerde takılma ve gecikmeyi artırabilir; açtıktan sonra test et. Yeniden başlatma gerekir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "HwSchMode",
+          "type": "DWord",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "gm-vbs-off",
+      "title": "VBS / HVCI kapat (isteğe bağlı, yüksek risk)",
+      "risk": "high",
+      "default": false,
+      "note": "Bazı anti-cheat sistemleri VBS/HVCI ister. Kapatınca oyun açılmayabilir. Bazı işlemcilerde kazanç çok küçüktür.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "gm-nagle-off",
+      "title": "Nagle algoritmasını kapat (ağ gecikmesi, ölçülmedi)",
+      "risk": "low",
+      "default": false,
+      "note": "Küçük ağ paketlerini birleştirmeyi durdurur. Oyun içi gecikmeye etkisi kanıtlanmadı. Önce ve sonra ping ölçmeni öneririm.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-Nagle.ps1' -Action Disable",
+          "undo": "& '{SCRIPTS}\\Set-Nagle.ps1' -Action Enable"
+        }
+      ]
+    },
+    {
+      "id": "gm-windowed-opt",
+      "title": "Pencereli oyunlar için optimizasyonları aç (borderless input lag)",
+      "risk": "low",
+      "note": "DirectX 10/11 oyunlarını pencereli ve kenarlıksız modda modern sunum yöntemine geçirir; tam ekrana yakın gecikme sağlar ve VRR/G-Sync'i destekler. Ayarlar > Ekran > Grafik'teki seçenekle aynıdır.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-WindowedGameOpt.ps1' -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-WindowedGameOpt.ps1' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "gm-mpo-off",
+      "title": "Multiplane Overlay'i (MPO) kapat (titreme ve takılma düzeltmesi)",
+      "risk": "medium",
+      "default": false,
+      "note": "Yalnızca sorun yaşıyorsan aç: özellikle NVIDIA ve çoklu monitörde ekran titremesi, siyah yanıp sönme veya ikinci ekranda video oynarken oyunda takılma. Sorunun yoksa kapatma; bazı yeni Windows sürümleri bu ayarı yok sayabilir. Yeniden başlatma gerekir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "name": "OverlayTestMode",
+          "type": "DWord",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "gm-gpu-msi",
+      "title": "Ekran kartında MSI modunu aç (IRQ gecikmesi)",
+      "risk": "medium",
+      "default": false,
+      "note": "Bazı kullanıcılarda takılmayı azaltıyor, bazılarında fare gecikmesini artırdı veya sistem kararsızlaştı. Yeniden başlatma gerekir. NVIDIA sürücü güncellemesi bunu sıfırlayabilir: sonra tekrar uygula. Önce ve sonra test et.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-MsiMode.ps1' -Action Enable",
+          "undo": "& '{SCRIPTS}\\Set-MsiMode.ps1' -Action Disable"
+        }
+      ]
+    },
+    {
+      "id": "gm-stickykeys-shortcut-off",
+      "title": "Shift tuşuna 5 kez basınca Yapışkan Tuşlar kısayolunu açmayı kapat",
+      "risk": "low",
+      "note": "Yalnızca oyun sırasında yanlışlıkla çıkan beş kez Shift kısayolunu kapatır; Yapışkan Tuşlar özelliği Ayarlar’dan kullanılabilir kalır.",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
+          "name": "Flags",
+          "type": "String",
+          "value": "506"
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "gm-filterkeys-shortcut-off",
+      "title": "Filtre Tuşları ve Geçiş Tuşları kısayollarını kapat",
+      "risk": "low",
+      "note": "Sağ Shift'i 8 saniye basılı tutunca açılan Filtre Tuşları ve Num Lock'u 5 saniye basılı tutunca açılan Geçiş Tuşları kısayolunu kapatır. Özellikler Ayarlar'dan kullanılabilir kalır.",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Accessibility\\Keyboard Response",
+          "name": "Flags",
+          "type": "String",
+          "value": "122"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Accessibility\\ToggleKeys",
+          "name": "Flags",
+          "type": "String",
+          "value": "58"
+        }
+      ]
+    },
+    {
+      "id": "gm-gamebar-button-off",
+      "title": "Kumandadaki Xbox düğmesinin Game Bar açmasını kapat",
+      "risk": "low",
+      "note": "Oyun ortasında Game Bar'ın istemeden açılmasını önler. Game Bar'ı Win+G ile açmaya devam edebilirsin.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "name": "UseNexusForGameBarEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "name": "GamepadNexusChordEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "gm-audio-ducking-off",
+      "title": "Görüşmede oyun sesinin kısılmasını kapat",
+      "risk": "low",
+      "note": "Discord gibi uygulamalarda arama başlayınca Windows diğer sesleri kısmaz.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
+          "name": "UserDuckingPreference",
+          "type": "DWord",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "gm-mouse-background-rate",
+      "title": "Arka plan fare hız sınırını kaldır",
+      "risk": "low",
+      "default": false,
+      "note": "Oyun arka plandayken de fare verisi tam hızda gelir. Etkisi küçüktür.",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "RawMouseThrottleEnabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "gm-foreground-priority",
+      "title": "Ön plandaki uygulamaya daha fazla işlemci zamanı ver",
+      "risk": "low",
+      "default": false,
+      "note": "Win32PrioritySeparation değerini 38 yapar. Etkisi tartışmalıdır, oyuna göre değişir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "type": "DWord",
+          "value": 38
+        }
+      ]
+    },
+    {
+      "id": "gm-defender-low-priority",
+      "title": "Defender taramalarını düşük öncelikte çalıştır (oyunu yavaşlatmasın)",
+      "risk": "low",
+      "note": "Defender kapanmaz. Zamanlanmış tarama başlarsa oyuna öncelik verilir ve en fazla %25 işlemci kullanır. Tarama biraz daha uzun sürer, güvenlik kaybı yoktur.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-DefenderGameScan.ps1' -Action LowPriority",
+          "undo": "& '{SCRIPTS}\\Set-DefenderGameScan.ps1' -Action UndoLowPriority"
+        }
+      ]
+    },
+    {
+      "id": "gm-defender-game-folders",
+      "title": "Oyun klasörlerini Defender taramasından hariç tut",
+      "risk": "medium",
+      "default": false,
+      "note": "Steam, Epic ve Xbox oyun klasörleri gerçek zamanlı taranmaz: oyun yükleme, güncelleme ve shader derlemede takılma azalır. Bu klasörlere giren zararlı mod veya dosya taranmaz. Yeni kütüphane eklersen tekrar uygula. Geri alma yalnızca programın eklediği istisnaları kaldırır.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-DefenderGameScan.ps1' -Action ExcludeGames",
+          "undo": "& '{SCRIPTS}\\Set-DefenderGameScan.ps1' -Action UndoExcludeGames"
+        }
+      ]
+    }
+  ]
+}

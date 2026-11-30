@@ -1,0 +1,275 @@
+{
+  "category": "privacy",
+  "title": "Gizlilik ve arka plan",
+  "description": "Telemetri, reklam kimliği, geri bildirim istekleri ve gereksiz zamanlanmış görevler. Defender'a dokunulmaz.",
+  "tweaks": [
+    {
+      "id": "pv-spotlight-tips-off",
+      "title": "Kilit ekranı Spotlight ve ipuçlarını kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338387Enabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338389Enabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pv-telemetry-basic",
+      "title": "Telemetriyi temel seviyeye indir",
+      "risk": "low",
+      "note": "Pro/Home'da en düşük seviye 'Temel' (1). 'Kapalı' (0) yalnızca Enterprise'da çalışır.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "pv-ad-id-off",
+      "title": "Reklam kimliğini kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pv-feedback-off",
+      "title": "Geri bildirim isteklerini kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+          "name": "NumberOfSIUFInPeriod",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pv-location-off",
+      "title": "Konum hizmetini kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+          "name": "DisableLocation",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "pv-tailored-off",
+      "title": "Kişiselleştirilmiş reklam ve öneriler için tanılama verisini kullanma",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableTailoredExperiencesWithDiagnosticData",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "pv-consumer-features-off",
+      "title": "Windows'un önerilen uygulamaları otomatik kurmasını kapat",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "pv-telemetry-tasks",
+      "title": "Telemetri zamanlanmış görevlerini kapat",
+      "risk": "low",
+      "commands": [
+        {
+          "apply": "Get-ScheduledTask -TaskPath '\\Microsoft\\Windows\\Customer Experience Improvement Program\\','\\Microsoft\\Windows\\Application Experience\\','\\Microsoft\\Windows\\Feedback\\Siuf\\' -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -match '^(Consolidator|UsbCeip|Microsoft Compatibility Appraiser.*|ProgramDataUpdater|DmClient.*)$' } | Disable-ScheduledTask | Out-Null",
+          "undo": "Get-ScheduledTask -TaskPath '\\Microsoft\\Windows\\Customer Experience Improvement Program\\','\\Microsoft\\Windows\\Application Experience\\','\\Microsoft\\Windows\\Feedback\\Siuf\\' -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -match '^(Consolidator|UsbCeip|Microsoft Compatibility Appraiser.*|ProgramDataUpdater|DmClient.*)$' } | Enable-ScheduledTask | Out-Null"
+        }
+      ]
+    },
+    {
+      "id": "pv-edge-ads-off",
+      "title": "Microsoft Edge’de reklam, haber ve önerileri kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Yeni sekme haber akışı, alışveriş asistanı, öneriler ve geri bildirim pencerelerini politika ile kapatır. Edge’de “kuruluşunuz tarafından yönetiliyor” göstergesi oluşabilir.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "NewTabPageContentEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "NewTabPageHideDefaultTopSites",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeShoppingAssistantEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "TabServicesEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "AlternateErrorPagesEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "UserFeedbackAllowed",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ShowRecommendationsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "WalletDonationEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HideFirstRunExperience",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "DefaultBrowserSettingEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "DefaultBrowserSettingsCampaignEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "SpotlightExperiencesAndRecommendationsEnabled",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ShowAcrobatSubscriptionButton",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pv-activity-history-off",
+      "title": "Etkinlik geçmişinin Windows ile eşitlenmesini kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Kullanıcı etkinliklerinin yayımlanmasını ve Microsoft hesabına yüklenmesini engeller; panoya kopyalama geçmişini kapatmaz. Performans artışı beklenmez.",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "EnableActivityFeed",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "PublishUserActivities",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "UploadUserActivities",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pv-typing-ink-off",
+      "title": "Yazma ve el yazısı verisi toplamayı kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Klavye ve kalem girişinden kişisel sözlük oluşturulmasını ve bu verinin Microsoft'a gönderilmesini durdurur. Otomatik düzeltme önerileri biraz azalabilir.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitTextCollection",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitInkCollection",
+          "type": "DWord",
+          "value": 1
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+          "name": "HarvestContacts",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Personalization\\Settings",
+          "name": "AcceptedPrivacyPolicy",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

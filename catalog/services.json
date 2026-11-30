@@ -1,0 +1,194 @@
+{
+  "category": "services",
+  "title": "Hizmetler",
+  "description": "Gereksiz arka plan servislerini Manuel'e alır (telemetri, yazıcı, hotspot, telefon). Koruma listesindeki servisler buraya dahil değildir.",
+  "tweaks": [
+    {
+      "id": "sv-diagtrack",
+      "title": "Telemetri servisi (DiagTrack) → Manuel",
+      "risk": "medium",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'DiagTrack' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'DiagTrack' -Action Undo"
+        }
+      ],
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir."
+    },
+    {
+      "id": "sv-dmwappushservice",
+      "title": "WAP push mesaj servisi → Manuel",
+      "risk": "low",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'dmwappushservice' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'dmwappushservice' -Action Undo"
+        }
+      ],
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir."
+    },
+    {
+      "id": "sv-mapsbroker",
+      "title": "Harita indirme servisi → Manuel",
+      "risk": "low",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'MapsBroker' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'MapsBroker' -Action Undo"
+        }
+      ],
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir."
+    },
+    {
+      "id": "sv-lfsvc",
+      "title": "Coğrafi konum servisi → Manuel",
+      "risk": "low",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'lfsvc' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'lfsvc' -Action Undo"
+        }
+      ],
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir."
+    },
+    {
+      "id": "sv-wersvc",
+      "title": "Windows hata raporlama servisi → Manuel",
+      "risk": "low",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'WerSvc' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'WerSvc' -Action Undo"
+        }
+      ],
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir."
+    },
+    {
+      "id": "sv-fax",
+      "title": "Faks servisi → Manuel",
+      "risk": "low",
+      "default": true,
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'Fax' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'Fax' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-retaildemo",
+      "title": "Mağaza demo servisi → Manuel",
+      "risk": "low",
+      "default": true,
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'RetailDemo' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'RetailDemo' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-lltdsvc",
+      "title": "Ağ bulma eşleyici (LLTD) → Manuel",
+      "risk": "low",
+      "default": true,
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'lltdsvc' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'lltdsvc' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-wisvc",
+      "title": "Windows Insider servisi → Manuel",
+      "risk": "low",
+      "default": true,
+      "note": "Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'wisvc' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'wisvc' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-spooler-off",
+      "title": "Yazıcı servisini (Spooler) kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Yazıcı kullanmıyorsan kapat. Yazıcı eklemek ya da yazdırmak istersen seçimini kaldır ve geri al. Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'Spooler' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'Spooler' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-icssvc",
+      "title": "Mobil hotspot servisini kapat",
+      "risk": "low",
+      "default": true,
+      "note": "Telefonunu internet kaynağı olarak kullanıyorsan bunu kapatma. Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'icssvc' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'icssvc' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-phonesvc",
+      "title": "Telefon bağlantı servisini kapat",
+      "risk": "low",
+      "default": true,
+      "note": "Telefon Bağlantısı uygulamasını kullanıyorsan bunu kapatma. Önceki başlangıç türü ve çalışıyor/kapalı durumu yedeklenir; geri alırken aynen yüklenir.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'PhoneSvc' -StartupType Manual -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'PhoneSvc' -Action Undo"
+        }
+      ]
+    },
+    {
+      "id": "sv-legacy-off",
+      "title": "Kullanılmayan eski servisleri kapat (Uzak Kayıt Defteri, AllJoyn, Net.Tcp, Uzaktan Erişim, App-V, UE-V)",
+      "risk": "low",
+      "note": "Ev kullanıcısının ihtiyaç duymadığı kurumsal ve eski servisleri devre dışı bırakır. Uzak Kayıt Defteri'ni kapatmak güvenliği de artırır. Bilgisayarda olmayan servisler atlanır.",
+      "commands": [
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'RemoteRegistry' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'RemoteRegistry' -StartupType Disabled -Action Undo"
+        },
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'AJRouter' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'AJRouter' -StartupType Disabled -Action Undo"
+        },
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'NetTcpPortSharing' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'NetTcpPortSharing' -StartupType Disabled -Action Undo"
+        },
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'RemoteAccess' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'RemoteAccess' -StartupType Disabled -Action Undo"
+        },
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'AppVClient' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'AppVClient' -StartupType Disabled -Action Undo"
+        },
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'UevAgentService' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'UevAgentService' -StartupType Disabled -Action Undo"
+        },
+        {
+          "apply": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'shpamsvc' -StartupType Disabled -Action Apply",
+          "undo": "& '{SCRIPTS}\\Set-ServiceState.ps1' -Name 'shpamsvc' -StartupType Disabled -Action Undo"
+        }
+      ]
+    }
+  ]
+}

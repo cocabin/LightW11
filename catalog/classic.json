@@ -1,0 +1,138 @@
+{
+  "category": "classic",
+  "title": "Klasik görünüm",
+  "description": "Eski sağ tık menüsü, görev çubuğu düzeni, karanlık mod ve şeffaflık.",
+  "tweaks": [
+    {
+      "id": "cl-classic-context-menu",
+      "title": "Eski tip sağ tık menüsünü kullan",
+      "risk": "low",
+      "note": "Değişiklikten sonra Explorer yeniden başlatılır. Geri alınca Windows 11 menüsü döner.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "type": "String",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "cl-taskbar-left",
+      "title": "Görev çubuğu simgelerini sola hizala",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cl-no-widgets",
+      "title": "Görev çubuğunda Widget'ları gizle",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarDa",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cl-no-chat",
+      "title": "Görev çubuğunda Sohbet (Teams) düğmesini gizle",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarMn",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cl-no-taskview",
+      "title": "Görev çubuğunda Görev Görünümü düğmesini gizle",
+      "risk": "low",
+      "note": "Alt+Tab ve Win+Tab kısayolları çalışmaya devam eder.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowTaskViewButton",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cl-dark-mode",
+      "title": "Karanlık modu aç (uygulamalar ve sistem)",
+      "risk": "low",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cl-taskbar-end-task",
+      "title": "Görev çubuğu sağ tık menüsüne Görevi Sonlandır ekle",
+      "risk": "low",
+      "note": "Görev çubuğu üzerinden takılmış uygulamayı kapatma seçeneği ekler. Windows 11 22H2 ve sonraki sürümlerde bulunur; performans ayarı değildir.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "type": "DWord",
+          "value": 1
+        }
+      ],
+      "default": false
+    },
+    {
+      "id": "cl-last-active-click",
+      "title": "Görev çubuğu simgesine tıklayınca son etkin pencereye geç",
+      "risk": "low",
+      "default": false,
+      "note": "Aynı uygulamanın birden fazla penceresi açıksa küçük resim listesini açmak yerine son kullanılan pencereye geçer.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LastActiveClick",
+          "type": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "pf-transparency-off",
+      "title": "Şeffaflık efektlerini kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Windows menü ve yüzeylerindeki saydamlık efektlerini kapatır. Eski/düşük güçlü donanımda görsel yükü azaltabilir; FPS artışı garanti değildir.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "EnableTransparency",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

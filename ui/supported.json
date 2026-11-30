@@ -1,0 +1,26 @@
+{
+  "_not": "Desteklenen sürümler. display = DisplayVersion, minBuild = en düşük build. Listede olmayan sürüm engellenir.",
+  "versions": [
+    {
+      "name": "24H2",
+      "display": "24H2",
+      "minBuild": 26100,
+      "status": "supported",
+      "message": ""
+    },
+    {
+      "name": "25H2",
+      "display": "25H2",
+      "minBuild": 26200,
+      "status": "supported",
+      "message": ""
+    },
+    {
+      "name": "26H2",
+      "display": "26H2",
+      "minBuild": 26000,
+      "status": "supported",
+      "message": ""
+    }
+  ]
+}

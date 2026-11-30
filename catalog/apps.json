@@ -1,0 +1,137 @@
+{
+  "category": "apps",
+  "title": "Uygulamalar",
+  "description": "Hazır uygulamaları, Edge'i ve OneDrive'ı kaldırır. Günlük kullanım uygulamaları korunur.",
+  "appx": [
+    {
+      "name": "Microsoft.Copilot",
+      "title": "Copilot"
+    },
+    {
+      "name": "MicrosoftWindows.Client.WebExperience",
+      "title": "Widget'lar (Haberler ve Hava durumu paneli)"
+    },
+    {
+      "name": "MicrosoftTeams",
+      "title": "Microsoft Teams (kişisel)"
+    },
+    {
+      "name": "Microsoft.OutlookForWindows",
+      "title": "Yeni Outlook uygulaması"
+    },
+    {
+      "name": "Microsoft.Clipchamp",
+      "title": "Clipchamp"
+    },
+    {
+      "name": "Microsoft.BingNews",
+      "title": "Haberler"
+    },
+    {
+      "name": "Microsoft.BingWeather",
+      "title": "Hava Durumu"
+    },
+    {
+      "name": "Microsoft.MicrosoftSolitaireCollection",
+      "title": "Solitaire"
+    },
+    {
+      "name": "Microsoft.GetHelp",
+      "title": "Yardım Al"
+    },
+    {
+      "name": "Microsoft.Getstarted",
+      "title": "Başlarken"
+    },
+    {
+      "name": "Microsoft.MicrosoftOfficeHub",
+      "title": "Office tanıtım uygulaması"
+    },
+    {
+      "name": "Microsoft.People",
+      "title": "Kişiler"
+    },
+    {
+      "name": "Microsoft.PowerAutomateDesktop",
+      "title": "Power Automate"
+    },
+    {
+      "name": "Microsoft.Todos",
+      "title": "Microsoft To Do"
+    },
+    {
+      "name": "Microsoft.WindowsFeedbackHub",
+      "title": "Geri Bildirim Merkezi"
+    },
+    {
+      "name": "Microsoft.WindowsMaps",
+      "title": "Haritalar"
+    },
+    {
+      "name": "Microsoft.ZuneVideo",
+      "title": "Filmler ve TV"
+    },
+    {
+      "name": "Microsoft.ZuneMusic",
+      "title": "Medya Oynatıcı (eski adıyla Groove Müzik)",
+      "default": false
+    },
+    {
+      "name": "Microsoft.YourPhone",
+      "title": "Telefon Bağlantısı"
+    },
+    {
+      "name": "Microsoft.Windows.DevHome",
+      "title": "Dev Home"
+    },
+    {
+      "name": "Microsoft.549981C3F5F10",
+      "title": "Cortana"
+    },
+    {
+      "name": "Microsoft.MixedReality.Portal",
+      "title": "Karışık Gerçeklik Portalı"
+    },
+    {
+      "name": "Microsoft.SkypeApp",
+      "title": "Skype"
+    },
+    {
+      "name": "Microsoft.WindowsCamera",
+      "title": "Kamera",
+      "default": false
+    },
+    {
+      "name": "Microsoft.WindowsAlarms",
+      "title": "Saat",
+      "default": false
+    },
+    {
+      "name": "Microsoft.WindowsSoundRecorder",
+      "title": "Ses Kaydedici",
+      "default": false
+    },
+    {
+      "name": "Microsoft.MicrosoftStickyNotes",
+      "title": "Yapışkan Notlar",
+      "default": true
+    },
+    {
+      "name": "MicrosoftCorporationII.QuickAssist",
+      "title": "Hızlı Yardım",
+      "default": true
+    }
+  ],
+  "edge": {
+    "id": "apps-edge",
+    "title": "Microsoft Edge'i tamamen kaldır",
+    "risk": "medium",
+    "note": "Edge resmi olarak kaldırılamaz, işlem sistem kurulumu aracını kullanır. Güncellemelerle geri gelebilir. WebView2 kalır, çünkü birçok uygulama buna bağlıdır. Varsayılan tarayıcı Edge ise kaldırma engellenir."
+  },
+  "onedrive": {
+    "id": "apps-onedrive",
+    "title": "OneDrive'ı kaldır",
+    "risk": "medium",
+    "note": "Masaüstü ve Belgeler klasörleri OneDrive'a yönlendirilmişse kaldırma engellenir. Önce dosyaların yerel klasöre taşınması gerekir."
+  }
+}

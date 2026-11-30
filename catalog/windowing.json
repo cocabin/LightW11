@@ -1,0 +1,43 @@
+{
+  "category": "windowing",
+  "title": "Pencere düzeni",
+  "description": "Windows 11 pencere yakalama önerilerini ve açılır yerleşim ipuçlarını yönet. Pencereyi ekrana yaslama özelliği açık kalır.",
+  "tweaks": [
+    {
+      "id": "wn-snap-assist-off",
+      "title": "Pencere yakalarken uygulama önerilerini kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Pencereyi kenara yasladıktan sonra gösterilen uygulama seçme panelini kapatır; pencere yakalama çalışmaya devam eder.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "SnapAssist",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "wn-snap-layouts-off",
+      "title": "Üstteki ve büyüt düğmesindeki Snap yerleşim açılır penceresini kapat",
+      "risk": "low",
+      "default": false,
+      "note": "Snap yerleşim açılır penceresini gizler. Windows’un pencereyi sürükleyerek yaslama işlevini kapatmaz.",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "EnableSnapBar",
+          "type": "DWord",
+          "value": 0
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "EnableSnapAssistFlyout",
+          "type": "DWord",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}
