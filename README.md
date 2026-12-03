@@ -10,9 +10,9 @@ LightW11 trims Windows 11 for gaming without breaking everyday use. It shows wha
 
 | Platform | File | How |
 |---|---|---|
-| 🪟 Windows 11 24H2+ (x64) | `LightW11` artifact from the latest **build-exe** run in **Actions** | Unzip anywhere, run `LightW11.exe` as administrator. Nothing to install, no .NET needed. |
+| 🪟 Windows 11 24H2+ (x64) | [LightW11-1.0.0-windows-x64.zip](https://github.com/cocabin/LightW11/releases/latest) | Unzip anywhere, run `LightW11.exe` as administrator. Nothing to install, no .NET needed. |
 
-The exe is unsigned, so SmartScreen may show a warning.
+All versions: [Releases](https://github.com/cocabin/LightW11/releases). The exe is unsigned, so SmartScreen may show a warning.
 
 ## ✨ Features
 
@@ -99,9 +99,9 @@ LightW11, Windows 11'i günlük kullanımı bozmadan oyun için hafifletir. Her 
 
 | Platform | Dosya | Nasıl |
 |---|---|---|
-| 🪟 Windows 11 24H2+ (x64) | **Actions** sekmesindeki son **build-exe** çalışmasından `LightW11` dosyası | İstediğin yere aç, `LightW11.exe`'yi yönetici olarak çalıştır. Kurulum yok, .NET gerekmez. |
+| 🪟 Windows 11 24H2+ (x64) | [LightW11-1.0.0-windows-x64.zip](https://github.com/cocabin/LightW11/releases/latest) | İstediğin yere aç, `LightW11.exe`'yi yönetici olarak çalıştır. Kurulum yok, .NET gerekmez. |
 
-Exe imzasız olduğu için SmartScreen uyarı gösterebilir.
+Tüm sürümler: [Releases](https://github.com/cocabin/LightW11/releases). Exe imzasız olduğu için SmartScreen uyarı gösterebilir.
 
 ### ✨ Özellikler
 
